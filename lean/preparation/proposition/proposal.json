@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a(m)=\\frac{(9m)!}{(3m)!\\,(2m)!}\\,",
+      "id": "factorial-ratio",
+      "lean_fragment": "a347858 (n : ℕ) : ℝ :=\n  (Nat.factorial (9 * n) : ℝ) /\n      ((Nat.factorial (3 * n) : ℝ) * (Nat.factorial (2 * n) : ℝ)) *\n    (Real.Gamma (1 + (n : ℝ) / 2) / Real.Gamma (1 + 9 * (n : ℝ) / 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\Gamma$ is the Gamma function, so the fractional factorial convention is $x!=\\Gamma(1+x)$.",
+      "id": "fractional-factorials",
+      "lean_fragment": "Real.Gamma (1 + (n : ℝ) / 2) / Real.Gamma (1 + 9 * (n : ℝ) / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Bala conjectured that for every prime $p\\ge 5$ and all positive integers $n,k$,",
+      "id": "hypotheses",
+      "lean_fragment": "∀ (p n k : ℕ), p.Prime → 5 ≤ p → 0 < n → 0 < k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(np^k)\\equiv a(np^{k-1})\\pmod{p^{3k}}.",
+      "id": "scaled-indices-and-modulus",
+      "lean_fragment": "\n      (x : ℝ) = a347858 (n * p ^ k) ∧\n      (y : ℝ) = a347858 (n * p ^ (k - 1)) ∧\n      Int.ModEq ((p : ℤ) ^ (3 * k)) x y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The congruence means that both terms are integers and their difference is an integer multiple of $p^{3k}$.",
+      "id": "integer-semantics",
+      "lean_fragment": "∃ x y : ℤ,",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ddda243acbd62a23ec8989994f9eecb5df8c8da7",
+  "reading": {
+    "en": {
+      "contribution": "The proposition specifies a modulus of p^(3k) between successive prime-power levels for every permitted prime and positive base index.",
+      "credit": "Peter Bala proposed the conjecture in OEIS A347858 on September 19, 2021. Roberto Blanco Gómez proved its full range in the preprint DOI 10.5281/zenodo.23426707, Corollaries 1.4(a) and 1.5. Zudilin’s Theorem 3 gives a p^3 congruence for the integer factorial ratio underlying the even indices.",
+      "motivation": "Bala asked whether scaling the index of the A347858 factorial ratio by a prime gives differences divisible by increasingly high powers of that prime.",
+      "statement": "For each nonnegative integer $m$, define the factorial ratio of OEIS A347858 by\n\n$$\na(m)=\\frac{(9m)!}{(3m)!\\,(2m)!}\\,\n      \\frac{\\Gamma(1+m/2)}{\\Gamma(1+9m/2)}.\n$$\n\nHere $\\Gamma$ is the Gamma function, so the fractional factorial convention is $x!=\\Gamma(1+x)$. Bala conjectured that for every prime $p\\ge 5$ and all positive integers $n,k$,\n\n$$\na(np^k)\\equiv a(np^{k-1})\\pmod{p^{3k}}.\n$$\n\nThe congruence means that both terms are integers and their difference is an integer multiple of $p^{3k}$.",
+      "title": "Peter Bala’s supercongruence conjecture for OEIS A347858"
+    },
+    "zh": {
+      "contribution": "命题给出连续两层素数幂缩放下的整数同余，模数为 p^(3k)，覆盖所有规定的素数、正起始指标和正层级。",
+      "credit": "Peter Bala 于 2021 年 9 月 19 日在 OEIS A347858 提出猜想。Roberto Blanco Gómez 在 DOI 10.5281/zenodo.23426707 的推论 1.4(a) 和 1.5 证明了完整范围。Zudilin 定理 3 给出偶数下标所对应整数阶乘比的 p^3 同余。",
+      "motivation": "Bala 询问，将 A347858 阶乘比的下标逐次乘以素数后，相邻两项之差是否被该素数越来越高的幂整除。",
+      "statement": "对每个非负整数 $m$，用如下阶乘比定义 OEIS A347858 的第 $m$ 项。\n\n$$\na(m)=\\frac{(9m)!}{(3m)!\\,(2m)!}\\,\n      \\frac{\\Gamma(1+m/2)}{\\Gamma(1+9m/2)}.\n$$\n\n其中 $\\Gamma$ 为 Gamma 函数，分数阶乘按 $x!=\\Gamma(1+x)$ 解释。Bala 猜想，对每个素数 $p\\ge 5$ 以及任意正整数 $n,k$，都有\n\n$$\na(np^k)\\equiv a(np^{k-1})\\pmod{p^{3k}}.\n$$\n\n这个同余要求两项均为整数，且两项之差是 $p^{3k}$ 的整数倍。",
+      "title": "Peter Bala 的 OEIS A347858 超同余猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-062120-C9AE-oeis-a347858-bala-supercongruence",
+  "review_scope": {
+    "boundary_cases": "At k = 1 the lower index is n. Even and odd n are included, as is p dividing n. The ratio is defined at m = 0 and equals 1.",
+    "correspondence": {
+      "conclusion": "The integer values at n p^k and n p^(k−1) agree modulo p^(3k).",
+      "correspondence": "Integer witnesses cast to the two real sequence values. Int.ModEq states that their difference is divisible by p^(3k).",
+      "definitions": "At natural index m, use the real casts of (9m)!, (3m)! and (2m)! and the real Gamma values at 1 + m/2 and 1 + 9m/2. Their quotients give the same five factors as %N and %C.",
+      "hypotheses": "Quantify over primes p ≥ 5 and positive integers n and k. No parity or coprimality restriction is imposed on n.",
+      "reviewer": "site-review-EPIvYzg7ZkDM7MJ_VSlL7an0IVZpKgG8CjWsPlkkdHY",
+      "scope": "The complete A347858 supercongruence proposed by Peter Bala in 2021. Roberto Blanco Gómez proves it in DOI 10.5281/zenodo.23426707, Corollaries 1.4(a) and 1.5, with the A347858 row of Table 1. The same sequence has separate conjectures on integrality and generating-function algebraicity.",
+      "source_statement": "Peter Bala, OEIS A347858 internal revision #16, %N, %C, %O and the %F line headed Conjectural congruences. The revision #2 diff attributes the original conjecture to Bala on September 19, 2021."
+    },
+    "dependencies": "Mathlib supplies Nat.factorial, Real.Gamma, Nat.Prime and Int.ModEq. The real cast of integers is injective, and Int.modEq_iff_dvd gives the divisibility interpretation.",
+    "domains": "Sequence indices and exponent parameters are natural numbers. Gamma and the quotient use real arithmetic. The congruence is over integers.",
+    "nonvacuity": "The ordinary factorial denominators and the Gamma denominator are positive. The hypotheses allow p = 5, n = 1 and k = 1.",
+    "preparer": "site-publication-ddda243acbd62a23ec8989994f9eecb5df8c8da7",
+    "reviewer": "site-review-EPIvYzg7ZkDM7MJ_VSlL7an0IVZpKgG8CjWsPlkkdHY",
+    "source_sha256": "1164708fce857d438a12de6b336969ea2ac4987fdd1fab9c7292434fe78c859c",
+    "target_digest": "0ffa5f148454875c439945c171b393141c6654e8dc6e609566d142ddaf21a8ed"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS A347858, internal revision #16, %F line “Conjectural congruences: a(n*p^k) == a(n*p^(k-1)) ( mod p^(3*k) ) for prime p >= 5 and positive integers n and k.” The definition is in %N and %C, the offset in %O, and the attribution in %A.",
+    "path": "README.md",
+    "prior_credit": "Roberto Blanco Gómez proves the full A347858 congruence in Corollary 1.4(a), Table 1 and Section 5.2 of his preprint dated October 16, 2026 (DOI 10.5281/zenodo.23426707, Zenodo publication date October 17, 2026). Theorem 1.1 gives the p^(3k) bound for every prime p >= 5 and all n,k >= 1 for this ratio with denominator parameter d = 2. Corollary 1.5 establishes its integrality, giving the congruence in the ordinary integers. Wadim Zudilin’s Theorem 3 and its q-to-1 specialization give the p^3 case k = 1 for the underlying integer-argument ratio A295437, corresponding to even base indices in A347858.",
+    "revision": "ddda243acbd62a23ec8989994f9eecb5df8c8da7",
+    "sha256": "1164708fce857d438a12de6b336969ea2ac4987fdd1fab9c7292434fe78c859c"
+  },
+  "source_digest": "1164708fce857d438a12de6b336969ea2ac4987fdd1fab9c7292434fe78c859c",
+  "sources": {
+    "README.md": {
+      "sha256": "1164708fce857d438a12de6b336969ea2ac4987fdd1fab9c7292434fe78c859c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Gamma.Basic\nimport Mathlib.Data.Int.ModEq\nimport Mathlib.Data.Nat.Prime.Defs\n\n/-- The A347858 factorial ratio, with fractional factorials evaluated by Gamma. -/\nnoncomputable def a347858 (n : ℕ) : ℝ :=\n  (Nat.factorial (9 * n) : ℝ) /\n      ((Nat.factorial (3 * n) : ℝ) * (Nat.factorial (2 * n) : ℝ)) *\n    (Real.Gamma (1 + (n : ℝ) / 2) / Real.Gamma (1 + 9 * (n : ℝ) / 2))\n\n/-- Bala's prime-power supercongruence for the integer values of A347858. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p n k : ℕ), p.Prime → 5 ≤ p → 0 < n → 0 < k →\n    ∃ x y : ℤ,\n      (x : ℝ) = a347858 (n * p ^ k) ∧\n      (y : ℝ) = a347858 (n * p ^ (k - 1)) ∧\n      Int.ModEq ((p : ℤ) ^ (3 * k)) x y\n",
+    "state": "preparing",
+    "target_digest": "0ffa5f148454875c439945c171b393141c6654e8dc6e609566d142ddaf21a8ed"
+  },
+  "target_id": "proposition"
+}

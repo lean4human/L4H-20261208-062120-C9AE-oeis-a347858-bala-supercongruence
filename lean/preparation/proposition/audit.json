@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At k = 1 the lower index is n. Even and odd n are included, as is p dividing n. The ratio is defined at m = 0 and equals 1.",
+      "clause": "factorial-ratio",
+      "conclusion": "The integer-argument quotient has numerator (9m)! and denominator (3m)!(2m)!. The ratio in the following line supplies the remaining two factors.",
+      "definitions": "At natural index m, use the real casts of (9m)!, (3m)! and (2m)! and the real Gamma values at 1 + m/2 and 1 + 9m/2. Their quotients give the same five factors as %N and %C.",
+      "dependencies": "Mathlib supplies Nat.factorial, Real.Gamma, Nat.Prime and Int.ModEq. The real cast of integers is injective, and Int.modEq_iff_dvd gives the divisibility interpretation.",
+      "hypotheses": "Quantify over primes p ≥ 5 and positive integers n and k. No parity or coprimality restriction is imposed on n.",
+      "nonvacuity": "The ordinary factorial denominators and the Gamma denominator are positive. The hypotheses allow p = 5, n = 1 and k = 1.",
+      "quantifiers": "Sequence indices and exponent parameters are natural numbers. Gamma and the quotient use real arithmetic. The congruence is over integers.",
+      "scope_and_credit": "The complete A347858 supercongruence proposed by Peter Bala in 2021. Roberto Blanco Gómez proves it in DOI 10.5281/zenodo.23426707, Corollaries 1.4(a) and 1.5, with the A347858 row of Table 1. The same sequence has separate conjectures on integrality and generating-function algebraicity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 the lower index is n. Even and odd n are included, as is p dividing n. The ratio is defined at m = 0 and equals 1.",
+      "clause": "fractional-factorials",
+      "conclusion": "Both fractional arguments are formed in ℝ before division by 2.",
+      "definitions": "At natural index m, use the real casts of (9m)!, (3m)! and (2m)! and the real Gamma values at 1 + m/2 and 1 + 9m/2. Their quotients give the same five factors as %N and %C.",
+      "dependencies": "Mathlib supplies Nat.factorial, Real.Gamma, Nat.Prime and Int.ModEq. The real cast of integers is injective, and Int.modEq_iff_dvd gives the divisibility interpretation.",
+      "hypotheses": "Quantify over primes p ≥ 5 and positive integers n and k. No parity or coprimality restriction is imposed on n.",
+      "nonvacuity": "The ordinary factorial denominators and the Gamma denominator are positive. The hypotheses allow p = 5, n = 1 and k = 1.",
+      "quantifiers": "Sequence indices and exponent parameters are natural numbers. Gamma and the quotient use real arithmetic. The congruence is over integers.",
+      "scope_and_credit": "The complete A347858 supercongruence proposed by Peter Bala in 2021. Roberto Blanco Gómez proves it in DOI 10.5281/zenodo.23426707, Corollaries 1.4(a) and 1.5, with the A347858 row of Table 1. The same sequence has separate conjectures on integrality and generating-function algebraicity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 the lower index is n. Even and odd n are included, as is p dividing n. The ratio is defined at m = 0 and equals 1.",
+      "clause": "hypotheses",
+      "conclusion": "Quantify over primes p ≥ 5 and positive integers n and k. No parity or coprimality restriction is imposed on n.",
+      "definitions": "At natural index m, use the real casts of (9m)!, (3m)! and (2m)! and the real Gamma values at 1 + m/2 and 1 + 9m/2. Their quotients give the same five factors as %N and %C.",
+      "dependencies": "Mathlib supplies Nat.factorial, Real.Gamma, Nat.Prime and Int.ModEq. The real cast of integers is injective, and Int.modEq_iff_dvd gives the divisibility interpretation.",
+      "hypotheses": "Quantify over primes p ≥ 5 and positive integers n and k. No parity or coprimality restriction is imposed on n.",
+      "nonvacuity": "The ordinary factorial denominators and the Gamma denominator are positive. The hypotheses allow p = 5, n = 1 and k = 1.",
+      "quantifiers": "Sequence indices and exponent parameters are natural numbers. Gamma and the quotient use real arithmetic. The congruence is over integers.",
+      "scope_and_credit": "The complete A347858 supercongruence proposed by Peter Bala in 2021. Roberto Blanco Gómez proves it in DOI 10.5281/zenodo.23426707, Corollaries 1.4(a) and 1.5, with the A347858 row of Table 1. The same sequence has separate conjectures on integrality and generating-function algebraicity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 the lower index is n. Even and odd n are included, as is p dividing n. The ratio is defined at m = 0 and equals 1.",
+      "clause": "scaled-indices-and-modulus",
+      "conclusion": "The two indices, k−1 exponent and modulus p^(3k) are identical to the original %F congruence.",
+      "definitions": "At natural index m, use the real casts of (9m)!, (3m)! and (2m)! and the real Gamma values at 1 + m/2 and 1 + 9m/2. Their quotients give the same five factors as %N and %C.",
+      "dependencies": "Mathlib supplies Nat.factorial, Real.Gamma, Nat.Prime and Int.ModEq. The real cast of integers is injective, and Int.modEq_iff_dvd gives the divisibility interpretation.",
+      "hypotheses": "Quantify over primes p ≥ 5 and positive integers n and k. No parity or coprimality restriction is imposed on n.",
+      "nonvacuity": "The ordinary factorial denominators and the Gamma denominator are positive. The hypotheses allow p = 5, n = 1 and k = 1.",
+      "quantifiers": "Sequence indices and exponent parameters are natural numbers. Gamma and the quotient use real arithmetic. The congruence is over integers.",
+      "scope_and_credit": "The complete A347858 supercongruence proposed by Peter Bala in 2021. Roberto Blanco Gómez proves it in DOI 10.5281/zenodo.23426707, Corollaries 1.4(a) and 1.5, with the A347858 row of Table 1. The same sequence has separate conjectures on integrality and generating-function algebraicity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 the lower index is n. Even and odd n are included, as is p dividing n. The ratio is defined at m = 0 and equals 1.",
+      "clause": "integer-semantics",
+      "conclusion": "The equalities identify the unique integer values by injectivity of the real cast. Int.ModEq is integer congruence at the indicated positive modulus.",
+      "definitions": "At natural index m, use the real casts of (9m)!, (3m)! and (2m)! and the real Gamma values at 1 + m/2 and 1 + 9m/2. Their quotients give the same five factors as %N and %C.",
+      "dependencies": "Mathlib supplies Nat.factorial, Real.Gamma, Nat.Prime and Int.ModEq. The real cast of integers is injective, and Int.modEq_iff_dvd gives the divisibility interpretation.",
+      "hypotheses": "Quantify over primes p ≥ 5 and positive integers n and k. No parity or coprimality restriction is imposed on n.",
+      "nonvacuity": "The ordinary factorial denominators and the Gamma denominator are positive. The hypotheses allow p = 5, n = 1 and k = 1.",
+      "quantifiers": "Sequence indices and exponent parameters are natural numbers. Gamma and the quotient use real arithmetic. The congruence is over integers.",
+      "scope_and_credit": "The complete A347858 supercongruence proposed by Peter Bala in 2021. Roberto Blanco Gómez proves it in DOI 10.5281/zenodo.23426707, Corollaries 1.4(a) and 1.5, with the A347858 row of Table 1. The same sequence has separate conjectures on integrality and generating-function algebraicity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "21ea5eba355c258df07152768b14972c43a297e94cf65c1ef2d265b5c05ce69b",
+  "repository": "lean4human/L4H-20261208-062120-C9AE-oeis-a347858-bala-supercongruence",
+  "reviewer_operation": "site-review-EPIvYzg7ZkDM7MJ_VSlL7an0IVZpKgG8CjWsPlkkdHY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen bilingual problem and Lean target preserve the five factorial factors, Gamma convention, natural sequence domain, all prime and positive index conditions, both scaled indices, and the integer modulus of the original conjecture. The two integer values are explicit witnesses, and the fixed upstream integrality theorem supplies them for every index. The publication credits the complete later written proof and the earlier even-index p^3 result.",
+  "source_digest": "1164708fce857d438a12de6b336969ea2ac4987fdd1fab9c7292434fe78c859c",
+  "target_id": "proposition"
+}
