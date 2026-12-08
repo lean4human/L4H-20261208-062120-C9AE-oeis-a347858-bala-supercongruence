@@ -24,6 +24,30 @@
           "value": "指标每乘一次 $p$，同余要求的模数就增加三个 $p$ 的因子。奇数指标涉及真正的半整数阶乘，偶数指标还原为整数阶乘比 A295437。"
         }
       },
+      "review": {
+        "boundary_cases": "At k = 1 the lower index is n. Even and odd n are included, as is p dividing n. The ratio is defined at m = 0 and equals 1.",
+        "correspondence": {
+          "conclusion": "The integer values at n p^k and n p^(k−1) agree modulo p^(3k).",
+          "correspondence": "Integer witnesses cast to the two real sequence values. Int.ModEq states that their difference is divisible by p^(3k).",
+          "definitions": "At natural index m, use the real casts of (9m)!, (3m)! and (2m)! and the real Gamma values at 1 + m/2 and 1 + 9m/2. Their quotients give the same five factors as %N and %C.",
+          "hypotheses": "Quantify over primes p ≥ 5 and positive integers n and k. No parity or coprimality restriction is imposed on n.",
+          "reviewer": "site-review-EPIvYzg7ZkDM7MJ_VSlL7an0IVZpKgG8CjWsPlkkdHY",
+          "scope": "The complete A347858 supercongruence proposed by Peter Bala in 2021. Roberto Blanco Gómez proves it in DOI 10.5281/zenodo.23426707, Corollaries 1.4(a) and 1.5, with the A347858 row of Table 1. The same sequence has separate conjectures on integrality and generating-function algebraicity.",
+          "source_statement": "Peter Bala, OEIS A347858 internal revision #16, %N, %C, %O and the %F line headed Conjectural congruences. The revision #2 diff attributes the original conjecture to Bala on September 19, 2021."
+        },
+        "dependencies": "Mathlib supplies Nat.factorial, Real.Gamma, Nat.Prime and Int.ModEq. The real cast of integers is injective, and Int.modEq_iff_dvd gives the divisibility interpretation.",
+        "domains": "Sequence indices and exponent parameters are natural numbers. Gamma and the quotient use real arithmetic. The congruence is over integers.",
+        "evidence": {
+          "audit_sha256": "51be7d1f7c74c6d33b6ca4c0a57470e6989d55fd19632f2c9278ca2e9847ea07",
+          "owner_pull_request": 1,
+          "proposal_sha256": "21ea5eba355c258df07152768b14972c43a297e94cf65c1ef2d265b5c05ce69b"
+        },
+        "nonvacuity": "The ordinary factorial denominators and the Gamma denominator are positive. The hypotheses allow p = 5, n = 1 and k = 1.",
+        "preparer": "site-publication-ddda243acbd62a23ec8989994f9eecb5df8c8da7",
+        "reviewer": "site-review-EPIvYzg7ZkDM7MJ_VSlL7an0IVZpKgG8CjWsPlkkdHY",
+        "source_sha256": "1164708fce857d438a12de6b336969ea2ac4987fdd1fab9c7292434fe78c859c",
+        "target_digest": "0ffa5f148454875c439945c171b393141c6654e8dc6e609566d142ddaf21a8ed"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "ddda243acbd62a23ec8989994f9eecb5df8c8da7",
         "sha256": "1164708fce857d438a12de6b336969ea2ac4987fdd1fab9c7292434fe78c859c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0ffa5f148454875c439945c171b393141c6654e8dc6e609566d142ddaf21a8ed"
     }
   }
