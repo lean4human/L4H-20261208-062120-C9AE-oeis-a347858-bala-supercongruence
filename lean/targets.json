@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-062120-C9AE-oeis-a347858-bala-supercongruence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $m$, define the factorial ratio of OEIS A347858 by\n\n$$\na(m)=\\frac{(9m)!}{(3m)!\\,(2m)!}\\,\n      \\frac{\\Gamma(1+m/2)}{\\Gamma(1+9m/2)}.\n$$\n\nHere $\\Gamma$ is the Gamma function, so the fractional factorial convention is $x!=\\Gamma(1+x)$. Bala conjectured that for every prime $p\\ge 5$ and all positive integers $n,k$,\n\n$$\na(np^k)\\equiv a(np^{k-1})\\pmod{p^{3k}}.\n$$\n\nThe congruence means that both terms are integers and their difference is an integer multiple of $p^{3k}$.",
+          "title": "Peter Bala’s supercongruence conjecture for OEIS A347858",
+          "value": "The modulus gains three powers of $p$ at each step of the index scaling. The odd indices test this effect for genuine half-integer factorial arguments, while the even indices recover the integer factorial ratio A295437."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $m$，用如下阶乘比定义 OEIS A347858 的第 $m$ 项。\n\n$$\na(m)=\\frac{(9m)!}{(3m)!\\,(2m)!}\\,\n      \\frac{\\Gamma(1+m/2)}{\\Gamma(1+9m/2)}.\n$$\n\n其中 $\\Gamma$ 为 Gamma 函数，分数阶乘按 $x!=\\Gamma(1+x)$ 解释。Bala 猜想，对每个素数 $p\\ge 5$ 以及任意正整数 $n,k$，都有\n\n$$\na(np^k)\\equiv a(np^{k-1})\\pmod{p^{3k}}.\n$$\n\n这个同余要求两项均为整数，且两项之差是 $p^{3k}$ 的整数倍。",
+          "title": "Peter Bala 的 OEIS A347858 超同余猜想",
+          "value": "指标每乘一次 $p$，同余要求的模数就增加三个 $p$ 的因子。奇数指标涉及真正的半整数阶乘，偶数指标还原为整数阶乘比 A295437。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "OEIS A347858, internal revision #16, %F line “Conjectural congruences: a(n*p^k) == a(n*p^(k-1)) ( mod p^(3*k) ) for prime p >= 5 and positive integers n and k.” The definition is in %N and %C, the offset in %O, and the attribution in %A.",
+        "path": "README.md",
+        "prior_credit": "Roberto Blanco Gómez proves the full A347858 congruence in Corollary 1.4(a), Table 1 and Section 5.2 of his preprint dated October 16, 2026 (DOI 10.5281/zenodo.23426707, Zenodo publication date October 17, 2026). Theorem 1.1 gives the p^(3k) bound for every prime p >= 5 and all n,k >= 1 for this ratio with denominator parameter d = 2. Corollary 1.5 establishes its integrality, giving the congruence in the ordinary integers. Wadim Zudilin’s Theorem 3 and its q-to-1 specialization give the p^3 case k = 1 for the underlying integer-argument ratio A295437, corresponding to even base indices in A347858.",
+        "revision": "ddda243acbd62a23ec8989994f9eecb5df8c8da7",
+        "sha256": "1164708fce857d438a12de6b336969ea2ac4987fdd1fab9c7292434fe78c859c"
+      },
+      "state": "preparing",
+      "target_digest": "0ffa5f148454875c439945c171b393141c6654e8dc6e609566d142ddaf21a8ed"
+    }
+  }
 }
